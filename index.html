@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>خُطوة — عادات تتكيف مع طاقتك</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --indigo: #4f46e5;
+      --indigo-dark: #4338ca;
+      --indigo-bg: #eef2ff;
+      --amber-bg: #fffbeb;
+      --rose: #e11d48;
+      --rose-bg: #fff1f2;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    .hidden { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 54rem; margin: 0 auto; padding: 0 1rem; height: 4rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.625rem; }
+    .brand-logo {
+      width: 2.3rem; height: 2.3rem; border-radius: 0.75rem;
+      background: var(--emerald); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.1rem;
+    }
+    .brand-title { font-size: 1.15rem; font-weight: 800; line-height: 1; }
+    .brand-sub { font-size: 0.7rem; color: var(--muted); margin-top: 0.15rem; }
+
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .help-pill {
+      padding: 0.4rem 0.75rem; border-radius: 0.75rem;
+      background: #f1f5f9; color: #334155; font-size: 0.78rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 0.3rem;
+    }
+    .help-pill:hover { background: #e2e8f0; color: var(--text); }
+
+    .desktop-nav {
+      display: flex; align-items: center; gap: 0.25rem;
+      background: #f1f5f9; padding: 0.25rem; border-radius: 0.75rem;
+    }
+    .nav-btn {
+      padding: 0.4rem 0.75rem; border-radius: 0.5rem;
+      font-size: 0.8125rem; font-weight: 600; color: #475569;
+      display: flex; align-items: center; gap: 0.35rem;
+    }
+    .nav-btn.active {
+      background: #fff; color: var(--emerald-dark);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+
+    /* Mobile Bottom Navigation */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
+      justify-content: space-around; align-items: center;
+      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .mobile-nav-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 0.15rem;
+      padding: 0.35rem 0.75rem; border-radius: 0.75rem;
+      font-size: 0.7rem; font-weight: 700; color: #64748b;
+    }
+    .mobile-nav-btn.active { color: var(--emerald-dark); background: var(--emerald-bg); }
+    @media (max-width: 640px) {
+      .desktop-nav { display: none; }
+      .mobile-bottom-nav { display: flex; }
+      main { padding-bottom: 5.5rem !important; }
+    }
+
+    /* Main */
+    main {
+      flex: 1; max-width: 54rem; width: 100%;
+      margin: 0 auto; padding: 1.25rem 1rem 2rem;
+      display: flex; flex-direction: column; gap: 1.25rem;
+    }
+    .tab-panel { display: flex; flex-direction: column; gap: 1.25rem; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 1rem; padding: 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+
+    /* Sample Banner */
+    .sample-banner {
+      background: #eff6ff; border: 1px solid #bfdbfe;
+      border-radius: 0.9rem; padding: 0.7rem 1rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .btn-clean-start {
+      padding: 0.45rem 0.9rem; border-radius: 0.7rem;
+      background: #1e40af; color: #fff; font-size: 0.78rem; font-weight: 700;
+    }
+    .btn-clean-start:hover { background: #1e3a8a; }
+
+    /* Step 1: Summary & Energy Card (Clean Light Design) */
+    .overview-card {
+      display: flex; flex-direction: column; gap: 1.25rem;
+    }
+    .overview-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
+    }
+    @media (max-width: 640px) {
+      .overview-top { flex-direction: column; text-align: center; }
+    }
+    .date-pill {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.2rem 0.65rem; border-radius: 9999px;
+      background: var(--emerald-bg); color: var(--emerald-dark);
+      font-size: 0.75rem; font-weight: 700; margin-bottom: 0.45rem;
+    }
+    .hero-title { font-size: 1.35rem; font-weight: 800; color: var(--text); margin-bottom: 0.25rem; }
+    .hero-sub { font-size: 0.875rem; color: var(--muted); }
+
+    /* Progress Ring */
+    .ring-wrap { position: relative; width: 7.25rem; height: 7.25rem; flex-shrink: 0; }
+    .ring-wrap svg { width: 100%; height: 100%; }
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.5s ease-out;
+      transform: rotate(-90deg); transform-origin: 50% 50%;
+    }
+    .ring-center {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .ring-pct { font-size: 1.45rem; font-weight: 800; color: var(--text); }
+    .ring-lbl { font-size: 0.68rem; color: var(--muted); }
+
+    /* 4 Clear Stat Tiles */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem;
+    }
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi-box {
+      padding: 0.75rem 0.85rem; border-radius: 0.85rem; border: 1px solid var(--border);
+      background: #f8fafc; display: flex; flex-direction: column; gap: 0.15rem;
+    }
+    .kpi-box.emerald { background: #ecfdf5; border-color: #a7f3d0; }
+    .kpi-box.amber { background: #fffbeb; border-color: #fde68a; }
+    .kpi-box.teal { background: #f0fdfa; border-color: #99f6e4; }
+    .kpi-box.indigo { background: #eef2ff; border-color: #c7d2fe; }
+    .kpi-label { font-size: 0.72rem; font-weight: 600; color: #475569; }
+    .kpi-val { font-size: 1.05rem; font-weight: 800; color: var(--text); }
+
+    /* Energy Bar inside overview */
+    .energy-strip {
+      border-top: 1px solid #f1f5f9; padding-top: 1rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .energy-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .energy-btn {
+      padding: 0.45rem 0.85rem; border-radius: 0.75rem; font-size: 0.8rem; font-weight: 700;
+      background: #f1f5f9; color: #475569; border: 1.5px solid transparent; transition: all 0.15s;
+    }
+    .energy-btn.active-high { background: #fff7ed; color: #c2410c; border-color: #fb923c; }
+    .energy-btn.active-medium { background: #eef2ff; color: #4338ca; border-color: #818cf8; }
+    .energy-btn.active-low { background: #ecfdf5; color: #047857; border-color: #34d399; }
+
+    /* Section Header */
+    .sec-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .sec-title { font-size: 1.08rem; font-weight: 800; color: var(--text); }
+    .sec-sub { font-size: 0.78rem; color: var(--muted); }
+
+    /* Buttons & Inputs */
+    .btn-primary {
+      padding: 0.55rem 1rem; border-radius: 0.75rem;
+      background: var(--emerald); color: #fff; font-size: 0.82rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+    }
+    .btn-primary:hover { background: var(--emerald-dark); }
+    .btn-dark {
+      padding: 0.55rem 1rem; border-radius: 0.75rem;
+      background: #0f172a; color: #fff; font-size: 0.85rem; font-weight: 600;
+    }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-indigo {
+      padding: 0.7rem 1.5rem; border-radius: 0.75rem;
+      background: var(--indigo); color: #fff; font-size: 0.875rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-soft {
+      padding: 0.5rem 0.9rem; border-radius: 0.75rem;
+      background: #f1f5f9; color: #334155; font-size: 0.82rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+    }
+    .btn-soft:hover { background: #e2e8f0; }
+
+    /* Clear Habit Cards with Obvious Checkboxes */
+    .habits-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    @media (max-width: 640px) { .habits-grid { grid-template-columns: 1fr; } }
+    .habit-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 1rem;
+      padding: 0.95rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      transition: all 0.15s ease;
+    }
+    .habit-card:hover { border-color: #cbd5e1; }
+    .habit-card.done { border-color: #10b981; background: #ecfdf5; }
+    .habit-toggle { display: flex; align-items: center; gap: 0.75rem; flex: 1; text-align: right; min-width: 0; }
+    .habit-check-circle {
+      width: 1.75rem; height: 1.75rem; border-radius: 9999px;
+      border: 2px solid #cbd5e1; background: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; font-weight: 800; color: transparent; flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .habit-card.done .habit-check-circle {
+      background: var(--emerald); border-color: var(--emerald); color: #ffffff;
+    }
+    .habit-name { font-size: 0.92rem; font-weight: 700; color: var(--text); }
+    .habit-card.done .habit-name { text-decoration: line-through; color: #047857; }
+    .habit-status-hint { font-size: 0.74rem; color: var(--muted); margin-top: 0.15rem; }
+    .habit-card.done .habit-status-hint { color: #059669; font-weight: 600; }
+    .habit-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.4rem; }
+    .badge {
+      padding: 0.15rem 0.5rem; border-radius: 0.4rem;
+      font-size: 0.68rem; font-weight: 600; border: 1px solid transparent;
+    }
+    .cat-dev { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
+    .cat-health { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .cat-work { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .cat-spirit { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
+    .streak-txt { font-size: 0.72rem; font-weight: 700; color: #b45309; }
+    .impact-txt { font-size: 0.7rem; font-weight: 700; color: #047857; background: #d1fae5; padding: 0.12rem 0.45rem; border-radius: 0.35rem; }
+    .rescue-tag { font-size: 0.68rem; font-weight: 700; color: #0f766e; background: #ccfbf1; padding: 0.12rem 0.45rem; border-radius: 0.35rem; }
+    .del-btn { padding: 0.4rem; border-radius: 0.5rem; color: #94a3b8; flex-shrink: 0; font-size: 0.9rem; }
+    .del-btn:hover { color: var(--rose); background: var(--rose-bg); }
+
+    /* Tasks */
+    .filter-pills { display: flex; gap: 0.25rem; background: #e2e8f0; padding: 0.25rem; border-radius: 0.75rem; }
+    .period-filter-btn { padding: 0.25rem 0.65rem; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 600; color: #475569; }
+    .period-filter-btn.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+    .task-form {
+      background: #fff; border: 1px solid var(--border); border-radius: 1rem;
+      padding: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;
+    }
+    .input-ctrl {
+      padding: 0.55rem 0.75rem; border-radius: 0.75rem; border: 1px solid var(--border);
+      background: #f8fafc; font-size: 0.875rem; color: var(--text); outline: none;
+    }
+    .input-ctrl:focus { border-color: var(--emerald); background: #fff; }
+    .task-form input[type="text"] { flex: 1; min-width: 200px; }
+    .tasks-stack { display: flex; flex-direction: column; gap: 0.5rem; }
+    .task-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 1rem;
+      padding: 0.85rem 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .task-item.done { background: #f8fafc; }
+    .task-toggle { display: flex; align-items: center; gap: 0.75rem; flex: 1; text-align: right; min-width: 0; }
+    .check-box {
+      width: 1.35rem; height: 1.35rem; border-radius: 0.4rem; border: 2px solid #cbd5e1;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff; font-weight: 800;
+    }
+    .task-item.done .check-box { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+    .task-title { font-size: 0.875rem; font-weight: 600; }
+    .task-item.done .task-title { text-decoration: line-through; color: #94a3b8; }
+
+    /* Analytics */
+    .bars-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem;
+      align-items: end; height: 11rem; padding-top: 1rem; padding-bottom: 0.5rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 0.35rem; }
+    .bar-track {
+      width: 100%; max-width: 2.25rem; height: 7rem; background: #f1f5f9;
+      border-radius: 0.5rem 0.5rem 0 0; display: flex; align-items: flex-end; overflow: hidden;
+    }
+    .bar-fill { width: 100%; border-radius: 0.5rem 0.5rem 0 0; transition: height 0.4s ease; background: #34d399; }
+    .bar-fill.today { background: var(--emerald); }
+    .matrix-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+    .matrix-table th { font-size: 0.75rem; color: var(--muted); padding: 0.5rem 0.35rem; border-bottom: 1px solid var(--border); }
+    .matrix-table td { padding: 0.65rem 0.35rem; border-bottom: 1px solid #f1f5f9; }
+    .dot-cell {
+      display: inline-flex; width: 1.5rem; height: 1.5rem; border-radius: 0.5rem;
+      align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;
+    }
+    .dot-ok { background: var(--emerald); color: #fff; }
+    .dot-no { background: #f1f5f9; color: #94a3b8; }
+
+    /* Focus */
+    .focus-card { max-width: 34rem; width: 100%; margin: 0 auto; text-align: center; display: flex; flex-direction: column; gap: 1.25rem; }
+    .focus-display { font-size: 4rem; font-weight: 800; letter-spacing: -0.02em; padding: 0.5rem 0; }
+    .preset-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
+    .focus-preset-btn { padding: 0.4rem 0.85rem; border-radius: 0.75rem; font-size: 0.75rem; font-weight: 600; background: #f1f5f9; color: #334155; }
+    .focus-preset-btn.active { background: var(--indigo); color: #fff; }
+
+    /* Backup */
+    .two-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    @media (max-width: 640px) { .two-cols { grid-template-columns: 1fr; } }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-box {
+      background: #fff; border-radius: 1.125rem; max-width: 27rem; width: 100%;
+      max-height: 88vh; overflow-y: auto;
+      padding: 1.25rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.12);
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .guide-step {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: 0.75rem; border-radius: 0.85rem; background: #f8fafc; border: 1px solid var(--border);
+    }
+    .guide-num {
+      width: 1.65rem; height: 1.65rem; border-radius: 9999px;
+      background: var(--emerald); color: #fff; font-weight: 800; font-size: 0.8rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .toast {
+      position: fixed; bottom: 4.5rem; left: 50%; transform: translateX(-50%); z-index: 60;
+      background: #0f172a; color: #fff; padding: 0.625rem 1.125rem; border-radius: 0.75rem;
+      font-size: 0.8125rem; font-weight: 600; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
+    }
+    .empty-box {
+      background: #fff; border: 1px dashed #cbd5e1; border-radius: 1rem;
+      padding: 1.5rem; text-align: center; font-size: 0.875rem; color: var(--muted); grid-column: 1 / -1;
+    }
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 70; }
+    .live-notif-banner {
+      position: fixed; top: 0.75rem; left: 50%; transform: translateX(-50%);
+      z-index: 80; width: calc(100% - 2rem); max-width: 26rem;
+      background: #0f172a; color: #ffffff; border-radius: 1rem;
+      padding: 0.85rem 1rem; box-shadow: 0 18px 30px -6px rgba(15, 23, 42, 0.35);
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      animation: slideDown 0.25s ease-out;
+    }
+    @keyframes slideDown { from { opacity: 0; transform: translate(-50%, -16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+  <div id="live-notif-banner" class="live-notif-banner hidden" role="alert">
+    <div style="width:2.3rem; height:2.3rem; border-radius:0.65rem; background:#059669; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; flex-shrink:0;">خ</div>
+    <div style="flex:1; min-width:0;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:0.84rem; font-weight:800;">تذكير خُطوة</span>
+        <span style="font-size:0.7rem; color:#94a3b8;">الآن</span>
+      </div>
+      <div id="live-notif-text" style="font-size:0.78rem; color:#e2e8f0; margin-top:0.15rem;"></div>
+    </div>
+    <button type="button" id="close-live-notif-btn" style="color:#94a3b8; font-size:1rem; padding:0.1rem 0.25rem;">✕</button>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">خ</div>
+        <div>
+          <h1 class="brand-title">خُطوة</h1>
+          <p class="brand-sub">عادات يومية تتكيف مع طاقتك</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="open-guide-btn" class="help-pill">❓ كيف يعمل؟</button>
+        <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+          <button type="button" data-tab="today" class="nav-btn active">اليوم</button>
+          <button type="button" data-tab="analytics" class="nav-btn">التقدم</button>
+          <button type="button" data-tab="focus" class="nav-btn">التركيز</button>
+          <button type="button" data-tab="backup" class="nav-btn">البيانات</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TODAY -->
+    <section id="tab-today" class="tab-panel">
+
+      <!-- Starter Data Banner -->
+      <div id="sample-banner" class="sample-banner">
+        <div style="font-size:0.82rem; color:#1e3a8a;">
+          <strong>أمثلة توضيحية:</strong> جرّب الضغط على أي عادة، أو امسح الأمثلة لتبدأ من الصفر.
+        </div>
+        <button type="button" id="clean-start-btn" class="btn-clean-start">ابدأ بسجل نظيف (مسح الأمثلة)</button>
+      </div>
+
+      <!-- Clean Overview Card -->
+      <div class="card overview-card">
+        <div class="overview-top">
+          <div style="flex:1;">
+            <div class="date-pill">
+              <span>📅</span>
+              <span id="today-date-label">اليوم</span>
+            </div>
+            <h2 id="greeting-title" class="hero-title">اضغط على عاداتك لتسجيل إنجاز اليوم</h2>
+            <p id="greeting-subtitle" class="hero-sub">كل عادة تنجزها ترفع نسبتك وتزيد عداد التوفير والوقت المستعاد.</p>
+          </div>
+
+          <div class="ring-wrap">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="10" />
+              <circle id="daily-progress-ring" class="progress-ring-circle" cx="60" cy="60" r="50" fill="none" stroke="#059669" stroke-width="10" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+            </svg>
+            <div class="ring-center">
+              <span id="daily-progress-percent" class="ring-pct tabular-nums">0%</span>
+              <span class="ring-lbl">إنجاز اليوم</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Crystal-Clear KPI Boxes -->
+        <div class="kpi-grid">
+          <div class="kpi-box amber">
+            <span class="kpi-label">🔥 أطول سلسلة التزام</span>
+            <span id="stat-best-streak" class="kpi-val tabular-nums">0 أيام</span>
+          </div>
+          <div class="kpi-box emerald">
+            <span class="kpi-label">💰 المال الذي وفّرته</span>
+            <span id="stat-saved-money" class="kpi-val tabular-nums">0 ريال</span>
+          </div>
+          <div class="kpi-box teal">
+            <span class="kpi-label">⏳ الوقت الذي استعدته</span>
+            <span id="stat-saved-time" class="kpi-val tabular-nums">0 دقيقة</span>
+          </div>
+          <div class="kpi-box indigo">
+            <span class="kpi-label">✓ المنجز اليوم</span>
+            <span id="stat-habits-count" class="kpi-val tabular-nums">0 من 0</span>
+          </div>
+        </div>
+
+        <!-- Energy Selector & Share Row -->
+        <div class="energy-strip">
+          <div style="display:flex; flex-direction:column; gap:0.35rem;">
+            <span style="font-size:0.82rem; font-weight:800; color:var(--text);">كيف طاقتك اليوم؟ <span style="font-weight:500; color:var(--muted);">(المنخفضة تقلّص العادات للحد الأدنى)</span></span>
+            <div class="energy-pills">
+              <button type="button" data-energy="high" class="energy-btn active-high">🔥 عالية</button>
+              <button type="button" data-energy="medium" class="energy-btn">⚡ متوسطة</button>
+              <button type="button" data-energy="low" class="energy-btn">🔋 منخفضة (إنقاذ السلسلة)</button>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button type="button" id="open-reminder-modal-btn" class="btn-soft" style="border:1px solid var(--border); background:#fff;">
+              <span>🔔</span>
+              <span id="reminder-btn-label">ضبط التذكير اليومي</span>
+            </button>
+            <button type="button" id="open-share-modal-btn" class="btn-soft" style="border:1px solid var(--border); background:#fff;">
+              <span>📤</span>
+              <span>مشاركة بطاقة إنجازي</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Habits Section -->
+      <div>
+        <div class="sec-head">
+          <div>
+            <h3 class="sec-title">1. عاداتك اليومية</h3>
+            <p id="habits-mode-note" class="sec-sub">اضغط على الدائرة بجانب العادة لتسجيل إنجازها اليوم</p>
+          </div>
+          <button type="button" id="open-habit-modal-btn" class="btn-primary">
+            <span>+</span>
+            <span>إضافة عادة</span>
+          </button>
+        </div>
+        <div id="habits-list" class="habits-grid"></div>
+      </div>
+
+      <!-- Tasks Section -->
+      <div>
+        <div class="sec-head">
+          <div>
+            <h3 class="sec-title">2. مهام اليوم</h3>
+            <p id="tasks-mode-note" class="sec-sub">أضف مهامك وحدد وقتها وأولويتها</p>
+          </div>
+          <div class="filter-pills">
+            <button type="button" data-period="all" class="period-filter-btn active">الكل</button>
+            <button type="button" data-period="morning" class="period-filter-btn">صباحاً</button>
+            <button type="button" data-period="afternoon" class="period-filter-btn">ظهراً</button>
+            <button type="button" data-period="evening" class="period-filter-btn">مساءً</button>
+          </div>
+        </div>
+
+        <form id="add-task-form" class="task-form">
+          <input type="text" id="new-task-input" class="input-ctrl" placeholder="اكتب مهمة جديدة هنا (مثلاً: إنهاء عرض المشروع)..." required />
+          <select id="new-task-period" class="input-ctrl">
+            <option value="morning">صباحاً</option>
+            <option value="afternoon">ظهراً</option>
+            <option value="evening">مساءً</option>
+          </select>
+          <select id="new-task-priority" class="input-ctrl">
+            <option value="high">أولوية عالية</option>
+            <option value="medium" selected>متوسطة</option>
+            <option value="low">عادية</option>
+          </select>
+          <button type="submit" class="btn-dark">إضافة</button>
+        </form>
+
+        <div id="tasks-list" class="tasks-stack"></div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section id="tab-analytics" class="tab-panel hidden">
+      <div class="card">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">الالتزام خلال آخر 7 أيام</h2>
+            <p class="sec-sub">معدل إنجاز العادات اليومية عبر الأسبوع</p>
+          </div>
+          <span id="weekly-avg-badge" class="badge cat-health tabular-nums" style="font-size:0.75rem; padding:0.35rem 0.75rem;">0% متوسط الأسبوع</span>
+        </div>
+        <div id="weekly-bars" class="bars-grid"></div>
+      </div>
+
+      <div class="card" style="overflow-x:auto;">
+        <div class="sec-head">
+          <div>
+            <h3 class="sec-title">مصفوفة العادات الأسبوعية</h3>
+            <p class="sec-sub">تتبع استمراريتك في كل عادة على حدة</p>
+          </div>
+        </div>
+        <table class="matrix-table">
+          <thead><tr id="matrix-header"></tr></thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FOCUS -->
+    <section id="tab-focus" class="tab-panel hidden">
+      <div class="card focus-card">
+        <div>
+          <span class="badge cat-dev" style="font-size:0.75rem; padding:0.3rem 0.75rem;">⚡ مؤقت التركيز العميق</span>
+          <h2 class="sec-title" style="margin-top:0.75rem; font-size:1.3rem;">جلسة عمل خالية من المشتتات</h2>
+          <p class="sec-sub">اختر مهمة من يومك وابدأ المؤقت لإنجازها</p>
+        </div>
+
+        <select id="focus-task-select" class="input-ctrl" style="max-width:22rem; width:100%; margin:0 auto;">
+          <option value="">جلسة تركيز عامة</option>
+        </select>
+
+        <div class="preset-row">
+          <button type="button" data-minutes="25" class="focus-preset-btn active">25 دقيقة (تركيز)</button>
+          <button type="button" data-minutes="15" class="focus-preset-btn">15 دقيقة (سريع)</button>
+          <button type="button" data-minutes="5" class="focus-preset-btn">5 دقائق (استراحة)</button>
+        </div>
+
+        <div id="focus-display" class="focus-display tabular-nums">25:00</div>
+
+        <div style="display:flex; justify-content:center; gap:0.75rem;">
+          <button type="button" id="focus-toggle-btn" class="btn-indigo">▶ ابدأ الجلسة</button>
+          <button type="button" id="focus-reset-btn" class="btn-soft">إعادة ضبط</button>
+        </div>
+
+        <div style="border-top:1px solid #f1f5f9; padding-top:1rem; display:flex; justify-content:center; gap:1.5rem; font-size:0.8rem; color:#475569;">
+          <div>جلسات اليوم: <strong id="focus-sessions-today" class="tabular-nums" style="color:#0f172a;">0</strong></div>
+          <div>إجمالي الدقائق: <strong id="focus-minutes-today" class="tabular-nums" style="color:#0f172a;">0</strong> د</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BACKUP -->
+    <section id="tab-backup" class="tab-panel hidden">
+      <div class="card" style="background:var(--emerald-bg); border-color:var(--emerald-border);">
+        <h2 style="font-size:1rem; font-weight:700; color:#064e3b; margin-bottom:0.35rem;">🛡️ خصوصية 100% — بدون سيرفر وبدون إنترنت</h2>
+        <p style="font-size:0.875rem; color:#065f46;">
+          جميع عاداتك ومهامك محفوظة محلياً داخل جهازك فقط، والتطبيق مهيأ للعمل دون اتصال بالإنترنت عند رفعه على GitHub Pages وتثبيته كتطبيق (PWA).
+        </p>
+      </div>
+
+      <div class="two-cols">
+        <div class="card" style="display:flex; flex-direction:column; gap:0.75rem;">
+          <h3 style="font-size:0.95rem; font-weight:700;">⬇ تصدير نسخة احتياطية</h3>
+          <p class="sec-sub">احفظ جميع عاداتك ومهامك وسجل إنجازك في ملف JSON على جهازك.</p>
+          <button type="button" id="export-data-btn" class="btn-dark" style="width:100%;">تحميل ملف النسخة الاحتياطية</button>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; gap:0.75rem;">
+          <h3 style="font-size:0.95rem; font-weight:700;">⬆ استعادة نسخة احتياطية</h3>
+          <p class="sec-sub">استرجع بياناتك من ملف JSON تم تصديره مسبقاً.</p>
+          <label class="btn-soft" style="width:100%; text-align:center; cursor:pointer; background:var(--indigo-bg); color:var(--indigo-dark); justify-content:center;">
+            اختيار ملف النسخة الاحتياطية
+            <input type="file" id="import-data-input" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:#fecdd3; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+        <div>
+          <h3 style="font-size:0.9rem; font-weight:700; color:#881337;">تصفير وإعادة ضبط التطبيق</h3>
+          <p class="sec-sub">البدء بسجل فارغ تماماً أو استعادة الأمثلة الترحيبية.</p>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" id="backup-clean-btn" class="btn-soft" style="font-size:0.8rem;">ابدأ بسجل فارغ</button>
+          <button type="button" id="open-reset-modal-btn" class="btn-soft" style="background:var(--rose-bg); color:var(--rose); font-size:0.8rem;">استعادة الأمثلة</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="التنقل السريع للجوال">
+    <button type="button" data-tab="today" class="mobile-nav-btn active">
+      <span style="font-size:1.15rem;">☀️</span><span>اليوم</span>
+    </button>
+    <button type="button" data-tab="analytics" class="mobile-nav-btn">
+      <span style="font-size:1.15rem;">📊</span><span>التقدم</span>
+    </button>
+    <button type="button" data-tab="focus" class="mobile-nav-btn">
+      <span style="font-size:1.15rem;">⏱️</span><span>التركيز</span>
+    </button>
+    <button type="button" data-tab="backup" class="mobile-nav-btn">
+      <span style="font-size:1.15rem;">💾</span><span>البيانات</span>
+    </button>
+  </nav>
+
+  <!-- How It Works Guide Modal -->
+  <div id="guide-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <h3 class="sec-title">كيف يعمل تطبيق خُطوة؟</h3>
+        <button type="button" id="close-guide-btn" style="font-size:1.25rem; color:#64748b; padding:0.25rem;">✕</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:0.65rem;">
+        <div class="guide-step">
+          <div class="guide-num">1</div>
+          <div>
+            <div style="font-size:0.85rem; font-weight:700;">اختر طاقتك في بداية اليوم</div>
+            <div class="sec-sub">إذا اخترت "منخفضة"، يقلّص التطبيق عاداتك للحد الأدنى تلقائياً حتى لا تنقطع سلسلتك.</div>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-num">2</div>
+          <div>
+            <div style="font-size:0.85rem; font-weight:700;">اضغط على الدائرة بجانب العادة</div>
+            <div class="sec-sub">عند إتمام العادة، تزيد نسبة إنجاز اليوم، ويرتفع عداد المال الموفّر والوقت المستعاد فوراً.</div>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="guide-num">3</div>
+          <div>
+            <div style="font-size:0.85rem; font-weight:700;">بياناتك على جهازك فقط</div>
+            <div class="sec-sub">اضغط "ابدأ بسجل نظيف" لمسح الأمثلة وإضافة عاداتك الخاصة، وشارك بطاقة إنجازك مع أصدقائك.</div>
+          </div>
+        </div>
+      </div>
+      <button type="button" id="confirm-guide-btn" class="btn-primary" style="width:100%; justify-content:center;">فهمت، لنبدأ!</button>
+    </div>
+  </div>
+
+  <!-- Add Habit Modal -->
+  <div id="habit-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <h3 class="sec-title">إضافة عادة ذكية جديدة</h3>
+        <button type="button" id="close-habit-modal-btn" style="font-size:1.25rem; color:#64748b; padding:0.25rem;">✕</button>
+      </div>
+      <form id="add-habit-form" style="display:flex; flex-direction:column; gap:0.8rem;">
+        <div>
+          <label style="display:block; font-size:0.75rem; font-weight:600; margin-bottom:0.25rem;">اسم العادة (في الأيام العادية)</label>
+          <input type="text" id="habit-name-input" class="input-ctrl" style="width:100%;" placeholder="مثلاً: قراءة 15 دقيقة، تحضير قهوة بالبيت..." required />
+        </div>
+        <div>
+          <label style="display:block; font-size:0.75rem; font-weight:600; margin-bottom:0.25rem;">نسخة اليوم المتعب (الحد الأدنى لإنقاذ السلسلة)</label>
+          <input type="text" id="habit-min-input" class="input-ctrl" style="width:100%;" placeholder="مثلاً: قراءة صفحة واحدة فقط (اختياري)" />
+        </div>
+        <div class="two-cols" style="gap:0.75rem;">
+          <div>
+            <label style="display:block; font-size:0.75rem; font-weight:600; margin-bottom:0.25rem;">التصنيف</label>
+            <select id="habit-category-input" class="input-ctrl" style="width:100%;">
+              <option value="تطوير">تطوير الذات</option>
+              <option value="صحة">صحة ولياقة</option>
+              <option value="عمل">إنتاجية وعمل</option>
+              <option value="روحانيات">روحانيات</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.75rem; font-weight:600; margin-bottom:0.25rem;">الرمز</label>
+            <select id="habit-emoji-input" class="input-ctrl" style="width:100%;">
+              <option value="📖">📖 قراءة / تعلم</option>
+              <option value="☕">☕ توفير / قهوة</option>
+              <option value="🏃">🏃 رياضة</option>
+              <option value="💧">💧 ماء / صحة</option>
+              <option value="🕌">🕌 أذكار / ورد</option>
+              <option value="📵">📵 تقليل جوال</option>
+              <option value="💻">💻 عمل / مهارة</option>
+            </select>
+          </div>
+        </div>
+        <div class="two-cols" style="gap:0.75rem;">
+          <div>
+            <label style="display:block; font-size:0.75rem; font-weight:600; margin-bottom:0.25rem;">توفير مالي (ريال/يوم)</label>
+            <input type="number" id="habit-money-input" class="input-ctrl" style="width:100%;" min="0" value="0" />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.75rem; font-weight:600; margin-bottom:0.25rem;">وقت مستعاد (دقيقة/يوم)</label>
+            <input type="number" id="habit-time-input" class="input-ctrl" style="width:100%;" min="0" value="15" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.25rem;">
+          <button type="button" id="cancel-habit-modal-btn" class="btn-soft">إلغاء</button>
+          <button type="submit" class="btn-primary">حفظ العادة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reset Modal -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="text-align:center; max-width:22rem;">
+      <div style="font-size:2rem;">⚠️</div>
+      <h3 class="sec-title">تأكيد استعادة الأمثلة</h3>
+      <p class="sec-sub">سيتم استبدال السجل الحالي بالأمثلة الترحيبية الافتراضية. هل أنت متأكد؟</p>
+      <div style="display:flex; gap:0.5rem;">
+        <button type="button" id="cancel-reset-btn" class="btn-soft" style="flex:1; justify-content:center;">إلغاء</button>
+        <button type="button" id="confirm-reset-btn" class="btn-primary" style="flex:1; background:var(--rose); justify-content:center;">نعم، استعادة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reminder Settings & Live Notification Preview Modal -->
+  <div id="reminder-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:28rem;">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <h3 class="sec-title">🔔 التذكير اليومي وإعداد الإشعارات</h3>
+        <button type="button" id="close-reminder-modal-btn" style="font-size:1.25rem; color:#64748b; padding:0.25rem;">✕</button>
+      </div>
+
+      <div>
+        <label style="display:block; font-size:0.78rem; font-weight:700; margin-bottom:0.35rem;">1. اختر وقت التذكير اليومي:</label>
+        <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+          <input type="time" id="reminder-time-input" class="input-ctrl" value="20:00" style="font-weight:700;" />
+          <button type="button" data-rtime="08:00" class="btn-soft rtime-preset" style="font-size:0.75rem; padding:0.4rem 0.7rem;">8:00 ص</button>
+          <button type="button" data-rtime="14:00" class="btn-soft rtime-preset" style="font-size:0.75rem; padding:0.4rem 0.7rem;">2:00 م</button>
+          <button type="button" data-rtime="20:00" class="btn-soft rtime-preset" style="font-size:0.75rem; padding:0.4rem 0.7rem;">8:00 م</button>
+        </div>
+      </div>
+
+      <!-- Live Notification Design Preview -->
+      <div>
+        <div style="font-size:0.78rem; font-weight:700; margin-bottom:0.35rem;">2. تصميم الإشعار الذي سيصلك:</div>
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:0.95rem; padding:0.85rem; display:flex; align-items:flex-start; gap:0.75rem; box-shadow:0 4px 12px rgba(15,23,42,0.06);">
+          <div style="width:2.3rem; height:2.3rem; border-radius:0.65rem; background:var(--emerald); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; flex-shrink:0;">خ</div>
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:0.82rem; font-weight:800; color:var(--text);">تذكير خُطوة</span>
+              <span id="preview-notif-time" style="font-size:0.7rem; color:var(--muted);">8:00 م</span>
+            </div>
+            <div id="preview-notif-body" style="font-size:0.78rem; color:#334155; margin-top:0.15rem;">
+              وقت إنجاز عادات اليوم! حافظ على سلسلتك ولا تنقطع 🔥
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Real Working Delivery Methods -->
+      <div style="display:flex; flex-direction:column; gap:0.55rem;">
+        <button type="button" id="download-ics-btn" class="btn-primary" style="width:100%; justify-content:center; padding:0.65rem 1rem;">
+          📅 تثبيت التذكير في تقويم الجوال (يعمل حتى لو التطبيق مغلق)
+        </button>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" id="enable-web-notif-btn" class="btn-dark" style="flex:1; font-size:0.8rem;">🔔 تفعيل إشعار المتصفح</button>
+          <button type="button" id="test-web-notif-btn" class="btn-soft" style="font-size:0.8rem;">تجربة الإشعار الآن</button>
+        </div>
+        <div id="notif-permission-status" class="sec-sub" style="text-align:center;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share Achievement Modal -->
+  <div id="share-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width:28rem;">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <h3 class="sec-title">بطاقة إنجاز اليوم</h3>
+        <button type="button" id="close-share-modal-btn" style="font-size:1.25rem; color:#64748b; padding:0.25rem;">✕</button>
+      </div>
+      <div style="background:#f8fafc; border:1px solid var(--border); border-radius:0.875rem; padding:0.5rem; display:flex; justify-content:center;">
+        <canvas id="share-card-canvas" width="900" height="900" style="width:100%; max-width:340px; height:auto; border-radius:0.75rem; display:block;"></canvas>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button type="button" id="download-share-card-btn" class="btn-primary" style="flex:1; justify-content:center;">⬇ تحميل الصورة (PNG)</button>
+        <button type="button" id="native-share-card-btn" class="btn-dark" style="flex:1;">📤 مشاركة</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'khotwa_local_app_v3';
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
+      function getDateKey(offsetDays = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+      }
+
+      function getArabicDayShort(offsetDays = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        return d.toLocaleDateString('ar-SA', { weekday: 'short' });
+      }
+
+      function createDefaultState() {
+        const today = getDateKey(0);
+        const yesterday = getDateKey(-1);
+        const twoDaysAgo = getDateKey(-2);
+        return {
+          isSampleData: true,
+          energyToday: { date: today, level: 'high' },
+          habits: [
+            { id: 'h1', name: 'تحضير القهوة في البيت', medName: 'تحضير القهوة في البيت', minName: 'شرب ماء بدل طلب قهوة', category: 'عمل', emoji: '☕', savedMoney: 18, medMoney: 18, minMoney: 18, savedMinutes: 10, medMinutes: 10, minMinutes: 5, history: { [yesterday]: true, [twoDaysAgo]: true } },
+            { id: 'h2', name: 'قراءة 15 دقيقة', medName: 'قراءة 7 دقائق', minName: 'قراءة صفحة واحدة فقط', category: 'تطوير', emoji: '📖', savedMoney: 0, medMoney: 0, minMoney: 0, savedMinutes: 15, medMinutes: 7, minMinutes: 3, history: { [yesterday]: true, [twoDaysAgo]: true } },
+            { id: 'h3', name: 'مشي 30 دقيقة', medName: 'مشي 15 دقيقة', minName: 'تمدد أو مشي 5 دقائق', category: 'صحة', emoji: '🏃', savedMoney: 0, medMoney: 0, minMoney: 0, savedMinutes: 30, medMinutes: 15, minMinutes: 5, history: { [twoDaysAgo]: true } },
+            { id: 'h4', name: 'إبعاد الجوال قبل النوم 45 دقيقة', medName: 'إبعاد الجوال قبل النوم 25 دقيقة', minName: 'إبعاد الجوال 15 دقيقة فقط', category: 'صحة', emoji: '📵', savedMoney: 0, medMoney: 0, minMoney: 0, savedMinutes: 45, medMinutes: 25, minMinutes: 15, history: { [yesterday]: true } }
+          ],
+          tasks: [
+            { id: 't1', title: 'تحديد أهم أولوية واحدة لليوم', period: 'morning', priority: 'high', done: false, date: today },
+            { id: 't2', title: 'إنجاز ساعة عمل عميق بدون مشتتات', period: 'afternoon', priority: 'high', done: false, date: today },
+            { id: 't3', title: 'مراجعة الإنجازات وتجهيز خطة الغد', period: 'evening', priority: 'medium', done: false, date: today }
+          ],
+          focusStats: { date: today, sessions: 0, minutes: 0 },
+          reminder: { enabled: false, time: '20:00', lastFiredDate: '' }
+        };
+      }
+
+      function createEmptyState() {
+        const today = getDateKey(0);
+        return {
+          isSampleData: false,
+          energyToday: { date: today, level: 'high' },
+          habits: [],
+          tasks: [],
+          focusStats: { date: today, sessions: 0, minutes: 0 },
+          reminder: { enabled: false, time: '20:00', lastFiredDate: '' }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.habits) || !Array.isArray(parsed.tasks)) return createDefaultState();
+          const today = getDateKey(0);
+          if (!parsed.focusStats || parsed.focusStats.date !== today) {
+            parsed.focusStats = { date: today, sessions: 0, minutes: 0 };
+          }
+          if (!parsed.energyToday || parsed.energyToday.date !== today) {
+            parsed.energyToday = { date: today, level: 'high' };
+          }
+          if (!parsed.reminder || typeof parsed.reminder !== 'object') {
+            parsed.reminder = { enabled: false, time: '20:00', lastFiredDate: '' };
+          }
+          return parsed;
+        } catch (e) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      let state = loadState();
+      let activePeriodFilter = 'all';
+      let focusDurationMinutes = 25;
+      let focusRemainingSeconds = 25 * 60;
+      let focusInterval = null;
+      let focusRunning = false;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function launchConfetti() {
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#059669', '#4f46e5', '#f59e0b', '#10b981', '#ec4899'];
+        const pieces = Array.from({ length: 65 }, () => ({
+          x: canvas.width / 2 + (Math.random() - 0.5) * 180,
+          y: canvas.height * 0.6,
+          vx: (Math.random() - 0.5) * 10,
+          vy: -Math.random() * 12 - 4,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 60
+        }));
+        function frame() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = false;
+          pieces.forEach(p => {
+            if (p.life > 0) {
+              alive = true;
+              p.x += p.vx;
+              p.y += p.vy;
+              p.vy += 0.35;
+              p.life--;
+              ctx.fillStyle = p.color;
+              ctx.fillRect(p.x, p.y, p.size, p.size * 0.6);
+            }
+          });
+          if (alive) requestAnimationFrame(frame);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      function calculateStreak(habit) {
+        const history = habit.history || {};
+        let streak = 0;
+        let offset = history[getDateKey(0)] ? 0 : -1;
+        while (history[getDateKey(offset)]) {
+          streak++;
+          offset--;
+        }
+        return streak;
+      }
+
+      function computeTotalImpact() {
+        let totalMoney = 0;
+        let totalMinutes = 0;
+        state.habits.forEach(h => {
+          Object.values(h.history || {}).forEach(entry => {
+            if (!entry) return;
+            if (typeof entry === 'object') {
+              totalMoney += Number(entry.money) || 0;
+              totalMinutes += Number(entry.minutes) || 0;
+            } else {
+              totalMoney += Number(h.savedMoney) || 0;
+              totalMinutes += Number(h.savedMinutes) || 0;
+            }
+          });
+        });
+        return { totalMoney, totalMinutes };
+      }
+
+      function formatMinutesLabel(mins) {
+        if (mins < 60) return `${mins} دقيقة`;
+        const hrs = (mins / 60).toFixed(1).replace('.0', '');
+        return `${hrs} ساعة`;
+      }
+
+      function getVisibleTodayTasks() {
+        const today = getDateKey(0);
+        const lvl = state.energyToday.level || 'high';
+        let list = state.tasks.filter(t => t.date === today || !t.date);
+        if (lvl === 'low') {
+          list = list.filter(t => t.priority === 'high' || t.done);
+        } else if (lvl === 'medium') {
+          list = list.filter(t => t.priority === 'high' || t.priority === 'medium' || t.done);
+        }
+        return list;
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function getCategoryClass(cat) {
+        const map = { 'تطوير': 'cat-dev', 'صحة': 'cat-health', 'عمل': 'cat-work', 'روحانيات': 'cat-spirit' };
+        return map[cat] || 'cat-dev';
+      }
+
+      function getPeriodLabel(p) {
+        return p === 'morning' ? 'صباحاً' : p === 'afternoon' ? 'ظهراً' : 'مساءً';
+      }
+
+      function getPriorityBadge(priority) {
+        if (priority === 'high') return '<span class="badge" style="background:#fff1f2;color:#be123c;">أولوية عالية</span>';
+        if (priority === 'medium') return '<span class="badge" style="background:#fffbeb;color:#b45309;">متوسطة</span>';
+        return '<span class="badge" style="background:#f1f5f9;color:#475569;">عادية</span>';
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function renderEnergyBar() {
+        const lvl = state.energyToday.level || 'high';
+        document.querySelectorAll('.energy-btn').forEach(btn => {
+          const bLvl = btn.getAttribute('data-energy');
+          btn.classList.remove('active-high', 'active-medium', 'active-low');
+          if (bLvl === lvl) btn.classList.add(`active-${lvl}`);
+        });
+
+        const hNote = document.getElementById('habits-mode-note');
+        const tNote = document.getElementById('tasks-mode-note');
+        if (lvl === 'low') {
+          hNote.textContent = 'وضع إنقاذ السلسلة مفعّل: تم تقليص العادات للحد الأدنى حتى تحافظ على استمراريتك';
+          tNote.textContent = 'تم عرض مهام الأولوية العالية فقط لتخفيف الضغط عنك اليوم';
+        } else if (lvl === 'medium') {
+          hNote.textContent = 'الوضع المتوازن مفعّل: تم تخفيف مدة العادات إلى النصف لتناسب طاقتك المتوسطة';
+          tNote.textContent = 'تم عرض المهام العالية والمتوسطة الأولوية فقط';
+        } else {
+          hNote.textContent = 'اضغط على الدائرة بجانب العادة لتسجيل إنجازها اليوم';
+          tNote.textContent = 'أضف مهامك وحدد وقتها وأولويتها';
+        }
+      }
+
+      function renderSummary() {
+        document.getElementById('sample-banner').classList.toggle('hidden', !state.isSampleData);
+
+        const today = getDateKey(0);
+        document.getElementById('today-date-label').textContent = new Date().toLocaleDateString('ar-SA', {
+          weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        });
+
+        const totalHabits = state.habits.length;
+        const doneHabits = state.habits.filter(h => h.history && h.history[today]).length;
+        const todayTasks = getVisibleTodayTasks();
+        const totalTasks = todayTasks.length;
+        const doneTasks = todayTasks.filter(t => t.done).length;
+
+        let bestStreak = 0;
+        state.habits.forEach(h => { bestStreak = Math.max(bestStreak, calculateStreak(h)); });
+        const { totalMoney, totalMinutes } = computeTotalImpact();
+
+        document.getElementById('stat-best-streak').textContent = `${bestStreak} ${bestStreak === 1 ? 'يوم' : 'أيام'}`;
+        document.getElementById('stat-saved-money').textContent = `${totalMoney} ريال`;
+        document.getElementById('stat-saved-time').textContent = formatMinutesLabel(totalMinutes);
+        document.getElementById('stat-habits-count').textContent = `${doneHabits + doneTasks} من ${totalHabits + totalTasks}`;
+
+        const totalItems = totalHabits + totalTasks;
+        const pct = totalItems > 0 ? Math.round(((doneHabits + doneTasks) / totalItems) * 100) : 0;
+        document.getElementById('daily-progress-percent').textContent = `${pct}%`;
+        document.getElementById('daily-progress-ring').style.strokeDashoffset = 314.16 - (pct / 100) * 314.16;
+
+        const titleEl = document.getElementById('greeting-title');
+        const subEl = document.getElementById('greeting-subtitle');
+        if (pct === 100 && totalItems > 0) {
+          titleEl.textContent = 'أنجزت 100% من خطة اليوم!';
+          subEl.textContent = 'أداء رائع! يمكنك الآن مشاركة بطاقة إنجازك.';
+        } else if (state.energyToday.level === 'low') {
+          titleEl.textContent = 'يوم هادئ.. المهم أن لا تنقطع';
+          subEl.textContent = 'فعّلنا لك الحد الأدنى من العادات؛ إنجازها اليوم يحمي سلسلتك بالكامل.';
+        } else if (pct > 0) {
+          titleEl.textContent = 'بداية ممتازة اليوم!';
+          subEl.textContent = 'أكمل بقية عاداتك ومهامك لرفع نسبة الإنجاز.';
+        } else {
+          titleEl.textContent = 'اضغط على عاداتك لتسجيل إنجاز اليوم';
+          subEl.textContent = 'كل عادة تنجزها ترفع نسبتك وتزيد عداد التوفير والوقت المستعاد.';
+        }
+      }
+
+      function renderHabits() {
+        const container = document.getElementById('habits-list');
+        const today = getDateKey(0);
+        const lvl = state.energyToday.level || 'high';
+        const isLowEnergy = lvl === 'low';
+        const isMedEnergy = lvl === 'medium';
+
+        if (state.habits.length === 0) {
+          container.innerHTML = '<div class="empty-box">سجلك نظيف الآن! اضغط على "+ إضافة عادة" لإضافة أول عادة لك.</div>';
+          return;
+        }
+        container.innerHTML = state.habits.map(habit => {
+          const isDone = Boolean(habit.history && habit.history[today]);
+          const streak = calculateStreak(habit);
+          const displayName = (isLowEnergy && habit.minName) ? habit.minName : (isMedEnergy && habit.medName) ? habit.medName : habit.name;
+          const activeMoney = isLowEnergy && habit.minMoney !== undefined ? Number(habit.minMoney) : isMedEnergy && habit.medMoney !== undefined ? Number(habit.medMoney) : Number(habit.savedMoney) || 0;
+          const activeMinutes = isLowEnergy && habit.minMinutes !== undefined ? Number(habit.minMinutes) : isMedEnergy && habit.medMinutes !== undefined ? Number(habit.medMinutes) : Number(habit.savedMinutes) || 0;
+          const impactParts = [];
+          if (activeMoney > 0) impactParts.push(`توفير ${activeMoney} ريال`);
+          if (activeMinutes > 0) impactParts.push(`وقت ${activeMinutes} د`);
+
+          return `
+            <div class="habit-card ${isDone ? 'done' : ''}">
+              <button type="button" data-action="toggle-habit" data-id="${habit.id}" class="habit-toggle">
+                <span class="habit-check-circle">${isDone ? '✓' : ''}</span>
+                <div style="min-width:0; flex:1;">
+                  <div class="habit-name">${habit.emoji} ${escapeHtml(displayName)}</div>
+                  <div class="habit-status-hint">${isDone ? 'تم الإنجاز اليوم ✓' : 'اضغط لتسجيل الإنجاز'}</div>
+                  <div class="habit-meta">
+                    <span class="badge ${getCategoryClass(habit.category)}">${escapeHtml(habit.category)}</span>
+                    <span class="streak-txt tabular-nums">🔥 ${streak} ${streak === 1 ? 'يوم' : 'أيام'}</span>
+                    ${impactParts.length ? `<span class="impact-txt tabular-nums">${impactParts.join(' · ')}</span>` : ''}
+                    ${isLowEnergy && habit.minName ? '<span class="rescue-tag">نسخة الإنقاذ</span>' : isMedEnergy && habit.medName ? '<span class="rescue-tag" style="background:#e0e7ff;color:#4338ca;">وضع متوازن</span>' : ''}
+                  </div>
+                </div>
+              </button>
+              <button type="button" data-action="delete-habit" data-id="${habit.id}" class="del-btn" title="حذف العادة">🗑</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderTasks() {
+        const container = document.getElementById('tasks-list');
+        const today = getDateKey(0);
+        const todayTasks = getVisibleTodayTasks();
+        const filtered = activePeriodFilter === 'all' ? todayTasks : todayTasks.filter(t => t.period === activePeriodFilter);
+
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="empty-box">لا توجد مهام مضافة حالياً. أضف مهمتك الأولى بالأعلى.</div>';
+        } else {
+          container.innerHTML = filtered.map(task => `
+            <div class="task-item ${task.done ? 'done' : ''}">
+              <button type="button" data-action="toggle-task" data-id="${task.id}" class="task-toggle">
+                <span class="check-box">${task.done ? '✓' : ''}</span>
+                <div style="min-width:0; flex:1;">
+                  <div class="task-title">${escapeHtml(task.title)}</div>
+                  <div style="display:flex; align-items:center; gap:0.5rem; margin-top:0.2rem;">
+                    <span style="font-size:0.72rem; color:#64748b;">${getPeriodLabel(task.period)}</span>
+                    ${getPriorityBadge(task.priority)}
+                  </div>
+                </div>
+              </button>
+              <button type="button" data-action="delete-task" data-id="${task.id}" class="del-btn" title="حذف المهمة">🗑</button>
+            </div>
+          `).join('');
+        }
+
+        const select = document.getElementById('focus-task-select');
+        const currentVal = select.value;
+        select.innerHTML = '<option value="">جلسة تركيز عامة</option>' +
+          state.tasks.filter(t => !t.done).map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.title)}</option>`).join('');
+        if ([...select.options].some(o => o.value === currentVal)) select.value = currentVal;
+      }
+
+      function renderAnalytics() {
+        const barsContainer = document.getElementById('weekly-bars');
+        const totalHabits = state.habits.length;
+        let sumPct = 0;
+        const days = [];
+        for (let i = -6; i <= 0; i++) {
+          const key = getDateKey(i);
+          const label = i === 0 ? 'اليوم' : getArabicDayShort(i);
+          const done = state.habits.filter(h => h.history && h.history[key]).length;
+          const pct = totalHabits > 0 ? Math.round((done / totalHabits) * 100) : 0;
+          sumPct += pct;
+          days.push({ key, label, pct, isToday: i === 0 });
+        }
+        document.getElementById('weekly-avg-badge').textContent = `${Math.round(sumPct / 7)}% متوسط الأسبوع`;
+        barsContainer.innerHTML = days.map(d => `
+          <div class="bar-col">
+            <span style="font-size:0.65rem; font-weight:700; color:#475569;" class="tabular-nums">${d.pct}%</span>
+            <div class="bar-track"><div class="bar-fill ${d.isToday ? 'today' : ''}" style="height:${Math.max(d.pct, 4)}%"></div></div>
+            <span style="font-size:0.7rem; font-weight:600; color:${d.isToday ? '#047857' : '#64748b'};">${d.label}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('matrix-header').innerHTML = '<th style="text-align:right;">العادة</th>' +
+          days.map(d => `<th style="text-align:center;">${d.label}</th>`).join('');
+        const bodyEl = document.getElementById('matrix-body');
+        if (state.habits.length === 0) {
+          bodyEl.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:1.5rem; color:#64748b;">أضف عادات لتظهر هنا</td></tr>';
+        } else {
+          bodyEl.innerHTML = state.habits.map(h => `
+            <tr>
+              <td style="font-weight:600; max-width:130px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${h.emoji} ${escapeHtml(h.name)}</td>
+              ${days.map(d => {
+                const ok = Boolean(h.history && h.history[d.key]);
+                return `<td style="text-align:center;"><span class="dot-cell ${ok ? 'dot-ok' : 'dot-no'}">${ok ? '✓' : '·'}</span></td>`;
+              }).join('')}
+            </tr>
+          `).join('');
+        }
+      }
+
+      function renderFocusStats() {
+        document.getElementById('focus-sessions-today').textContent = state.focusStats.sessions || 0;
+        document.getElementById('focus-minutes-today').textContent = state.focusStats.minutes || 0;
+      }
+
+      function updateFocusDisplay() {
+        const mins = String(Math.floor(focusRemainingSeconds / 60)).padStart(2, '0');
+        const secs = String(focusRemainingSeconds % 60).padStart(2, '0');
+        document.getElementById('focus-display').textContent = `${mins}:${secs}`;
+      }
+
+      function playChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.2);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.6);
+        } catch (e) {}
+      }
+
+      function renderAll() {
+        renderEnergyBar();
+        renderSummary();
+        renderHabits();
+        renderTasks();
+        renderAnalytics();
+        renderFocusStats();
+      }
+
+      function switchTab(tab) {
+        document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+        });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${tab}`));
+        if (tab === 'analytics') renderAnalytics();
+      }
+
+      document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      const guideModal = document.getElementById('guide-modal');
+      document.getElementById('open-guide-btn').addEventListener('click', () => guideModal.classList.remove('hidden'));
+      document.getElementById('close-guide-btn').addEventListener('click', () => guideModal.classList.add('hidden'));
+      document.getElementById('confirm-guide-btn').addEventListener('click', () => guideModal.classList.add('hidden'));
+
+      function startCleanSlate() {
+        state = createEmptyState();
+        saveState();
+        renderAll();
+        showToast('تم مسح الأمثلة! يمكنك الآن إضافة عاداتك الخاصة');
+      }
+
+      document.getElementById('clean-start-btn').addEventListener('click', startCleanSlate);
+      document.getElementById('backup-clean-btn').addEventListener('click', startCleanSlate);
+
+      document.querySelectorAll('.energy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.energyToday = { date: getDateKey(0), level: btn.getAttribute('data-energy') };
+          saveState();
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('.period-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePeriodFilter = btn.getAttribute('data-period');
+          document.querySelectorAll('.period-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderTasks();
+        });
+      });
+
+      document.getElementById('habits-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        const today = getDateKey(0);
+        if (action === 'toggle-habit') {
+          const habit = state.habits.find(h => h.id === id);
+          if (!habit) return;
+          if (!habit.history) habit.history = {};
+          if (habit.history[today]) {
+            delete habit.history[today];
+          } else {
+            const lvl = state.energyToday.level || 'high';
+            const money = lvl === 'low' && habit.minMoney !== undefined ? Number(habit.minMoney) : lvl === 'medium' && habit.medMoney !== undefined ? Number(habit.medMoney) : Number(habit.savedMoney) || 0;
+            const minutes = lvl === 'low' && habit.minMinutes !== undefined ? Number(habit.minMinutes) : lvl === 'medium' && habit.medMinutes !== undefined ? Number(habit.medMinutes) : Number(habit.savedMinutes) || 0;
+            habit.history[today] = { done: true, money, minutes };
+          }
+          saveState();
+          renderAll();
+          if (state.habits.length > 0 && state.habits.every(h => h.history && h.history[today])) {
+            launchConfetti();
+            showToast('ممتاز! أنجزت جميع عادات اليوم');
+          }
+        } else if (action === 'delete-habit') {
+          state.habits = state.habits.filter(h => h.id !== id);
+          saveState();
+          renderAll();
+          showToast('تم حذف العادة');
+        }
+      });
+
+      document.getElementById('tasks-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = btn.getAttribute('data-id');
+        if (action === 'toggle-task') {
+          const task = state.tasks.find(t => t.id === id);
+          if (!task) return;
+          task.done = !task.done;
+          saveState();
+          renderAll();
+        } else if (action === 'delete-task') {
+          state.tasks = state.tasks.filter(t => t.id !== id);
+          saveState();
+          renderAll();
+          showToast('تم حذف المهمة');
+        }
+      });
+
+      document.getElementById('add-task-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('new-task-input');
+        const title = input.value.trim();
+        if (!title) return;
+        state.isSampleData = false;
+        state.tasks.unshift({
+          id: 't_' + Date.now(),
+          title,
+          period: document.getElementById('new-task-period').value,
+          priority: document.getElementById('new-task-priority').value,
+          done: false,
+          date: getDateKey(0)
+        });
+        input.value = '';
+        activePeriodFilter = 'all';
+        document.querySelectorAll('.period-filter-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-period') === 'all'));
+        saveState();
+        renderAll();
+        showToast('تمت إضافة المهمة');
+      });
+
+      const habitModal = document.getElementById('habit-modal');
+      document.getElementById('open-habit-modal-btn').addEventListener('click', () => {
+        habitModal.classList.remove('hidden');
+        document.getElementById('habit-name-input').focus();
+      });
+      document.getElementById('close-habit-modal-btn').addEventListener('click', () => habitModal.classList.add('hidden'));
+      document.getElementById('cancel-habit-modal-btn').addEventListener('click', () => habitModal.classList.add('hidden'));
+
+      document.getElementById('add-habit-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('habit-name-input');
+        const name = nameInput.value.trim();
+        if (!name) return;
+        state.isSampleData = false;
+        const minName = document.getElementById('habit-min-input').value.trim();
+        state.habits.push({
+          id: 'h_' + Date.now(),
+          name,
+          minName: minName || name,
+          category: document.getElementById('habit-category-input').value,
+          emoji: document.getElementById('habit-emoji-input').value,
+          medName: name + ' (نصف المدة)',
+          savedMoney: Math.max(0, Number(document.getElementById('habit-money-input').value) || 0),
+          medMoney: Math.max(0, Number(document.getElementById('habit-money-input').value) || 0),
+          minMoney: Math.max(0, Number(document.getElementById('habit-money-input').value) || 0),
+          savedMinutes: Math.max(0, Number(document.getElementById('habit-time-input').value) || 0),
+          medMinutes: (Number(document.getElementById('habit-time-input').value) || 0) > 0 ? Math.max(1, Math.round((Number(document.getElementById('habit-time-input').value) || 0) / 2)) : 0,
+          minMinutes: (Number(document.getElementById('habit-time-input').value) || 0) > 0 ? Math.max(1, Math.round((Number(document.getElementById('habit-time-input').value) || 0) / 3)) : 0,
+          history: {}
+        });
+        nameInput.value = '';
+        document.getElementById('habit-min-input').value = '';
+        habitModal.classList.add('hidden');
+        saveState();
+        renderAll();
+        showToast('تمت إضافة العادة بنجاح');
+      });
+
+      document.querySelectorAll('.focus-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (focusInterval) { clearInterval(focusInterval); focusInterval = null; }
+          focusRunning = false;
+          focusDurationMinutes = parseInt(btn.getAttribute('data-minutes'), 10);
+          focusRemainingSeconds = focusDurationMinutes * 60;
+          // Reminder & Notification System
+      function formatTime12Ar(time24) {
+        if (!time24 || !time24.includes(':')) return '8:00 م';
+        const [hStr, mStr] = time24.split(':');
+        let h = parseInt(hStr, 10);
+        const period = h >= 12 ? 'م' : 'ص';
+        if (h === 0) h = 12;
+        else if (h > 12) h -= 12;
+        return `${h}:${mStr} ${period}`;
+      }
+
+      function getDynamicNotifText() {
+        const today = getDateKey(0);
+        const remaining = state.habits.filter(h => !(h.history && h.history[today])).length;
+        if (remaining > 0) {
+          return `لديك ${remaining} ${remaining === 1 ? 'عادة متبقية' : 'عادات متبقية'} اليوم — لا تكسر سلسلتك 🔥`;
+        }
+        return 'أحسنت! راجع مهامك وشارك بطاقة إنجازك اليوم ✨';
+      }
+
+      function updateReminderUI() {
+        const cfg = state.reminder || { enabled: false, time: '20:00' };
+        document.getElementById('reminder-time-input').value = cfg.time || '20:00';
+        document.getElementById('preview-notif-time').textContent = formatTime12Ar(cfg.time || '20:00');
+        document.getElementById('preview-notif-body').textContent = getDynamicNotifText();
+
+        const btnLabel = document.getElementById('reminder-btn-label');
+        btnLabel.textContent = cfg.enabled ? `التذكير مفعّل (${formatTime12Ar(cfg.time)})` : 'ضبط التذكير اليومي';
+
+        const statusEl = document.getElementById('notif-permission-status');
+        if (!('Notification' in window)) {
+          statusEl.textContent = 'تنبيه: متصفحك الحالي لا يدعم إشعارات الويب المباشرة؛ استخدم زر تقويم الجوال بالأعلى.';
+        } else if (Notification.permission === 'granted') {
+          statusEl.textContent = '✓ إشعارات المتصفح مفعّلة وستصلك أثناء فتح التطبيق.';
+        } else if (Notification.permission === 'denied') {
+          statusEl.textContent = 'الإشعارات محظورة في المتصفح؛ يمكنك استخدام زر تقويم الجوال بالأعلى.';
+        } else {
+          statusEl.textContent = 'اضغط "تفعيل إشعار المتصفح" لمنح الإذن، أو ثبّته في تقويم الجوال.';
+        }
+      }
+
+      let liveNotifTimer = null;
+      function showLiveBanner(body) {
+        const banner = document.getElementById('live-notif-banner');
+        document.getElementById('live-notif-text').textContent = body;
+        banner.classList.remove('hidden');
+        playChime();
+        if (liveNotifTimer) clearTimeout(liveNotifTimer);
+        liveNotifTimer = setTimeout(() => banner.classList.add('hidden'), 5000);
+      }
+      document.getElementById('close-live-notif-btn').addEventListener('click', () => {
+        document.getElementById('live-notif-banner').classList.add('hidden');
+      });
+
+      function requestPermWithTimeout() {
+        if (!('Notification' in window)) return Promise.resolve('unsupported');
+        if (Notification.permission !== 'default') return Promise.resolve(Notification.permission);
+        return Promise.race([
+          Notification.requestPermission().catch(() => 'denied'),
+          new Promise(res => setTimeout(() => res('timeout'), 450))
+        ]);
+      }
+
+      async function fireLiveNotification() {
+        const body = getDynamicNotifText();
+        showLiveBanner(body);
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try {
+            if ('serviceWorker' in navigator) {
+              const reg = await navigator.serviceWorker.getRegistration();
+              if (reg && reg.showNotification) {
+                await reg.showNotification('تذكير خُطوة', {
+                  body,
+                  icon: './icon.svg',
+                  badge: './icon.svg',
+                  dir: 'rtl',
+                  lang: 'ar'
+                });
+                return;
+              }
+            }
+            new Notification('تذكير خُطوة', { body, dir: 'rtl', lang: 'ar' });
+          } catch (e) {}
+        }
+      }
+
+      const reminderModal = document.getElementById('reminder-modal');
+      document.getElementById('open-reminder-modal-btn').addEventListener('click', () => {
+        document.querySelectorAll('.modal-backdrop').forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.add('hidden');
+        });
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.add('hidden'));
+        }
+      });
+
+      updateReminderUI();
+        reminderModal.classList.remove('hidden');
+      });
+      document.getElementById('close-reminder-modal-btn').addEventListener('click', () => {
+        reminderModal.classList.add('hidden');
+      });
+
+      document.getElementById('reminder-time-input').addEventListener('change', (e) => {
+        if (!state.reminder) state.reminder = { enabled: false, time: '20:00', lastFiredDate: '' };
+        state.reminder.time = e.target.value || '20:00';
+        saveState();
+        updateReminderUI();
+      });
+
+      document.querySelectorAll('.rtime-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.getAttribute('data-rtime');
+          if (!state.reminder) state.reminder = { enabled: false, time: t, lastFiredDate: '' };
+          state.reminder.time = t;
+          saveState();
+          updateReminderUI();
+        });
+      });
+
+      document.getElementById('enable-web-notif-btn').addEventListener('click', async () => {
+        const time = document.getElementById('reminder-time-input').value || '20:00';
+        if (!state.reminder) state.reminder = { enabled: true, time, lastFiredDate: '' };
+        state.reminder.time = time;
+        state.reminder.enabled = true;
+        saveState();
+        const perm = await requestPermWithTimeout();
+        updateReminderUI();
+        if (perm === 'granted') {
+          showToast('تم تفعيل التذكير اليومي بنجاح!');
+        } else {
+          showToast('تم حفظ وقت التذكير! (في المعاينة استخدم تجربة الإشعار أو ثبّته في التقويم)');
+        }
+      });
+
+      document.getElementById('test-web-notif-btn').addEventListener('click', async () => {
+        await requestPermWithTimeout();
+        updateReminderUI();
+        fireLiveNotification();
+      });
+
+      document.getElementById('download-ics-btn').addEventListener('click', () => {
+        const time = document.getElementById('reminder-time-input').value || '20:00';
+        const [hh, mm] = time.split(':');
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        const dtStart = `${y}${m}${d}T${hh}${mm}00`;
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Khotwa App//Daily Habit Reminder//AR',
+          'BEGIN:VEVENT',
+          `UID:khotwa-daily-${Date.now()}@khotwa.local`,
+          `DTSTAMP:${dtStart}`,
+          `DTSTART:${dtStart}`,
+          'DURATION:PT5M',
+          'RRULE:FREQ=DAILY',
+          'SUMMARY:تذكير خُطوة — وقت عادات اليوم 🔥',
+          'DESCRIPTION:افتح تطبيق خُطوة وسجل إنجاز عاداتك اليوم لتحافظ على سلسلتك.',
+          'BEGIN:VALARM',
+          'ACTION:DISPLAY',
+          'DESCRIPTION:وقت إنجاز عاداتك في تطبيق خُطوة!',
+          'TRIGGER:PT0M',
+          'END:VALARM',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'khotwa-daily-reminder.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        if (!state.reminder) state.reminder = { enabled: true, time, lastFiredDate: '' };
+        state.reminder.enabled = true;
+        state.reminder.time = time;
+        saveState();
+        updateReminderUI();
+        showToast('تم تحميل ملف التذكير! افتحه لإضافته إلى تقويم جوالك');
+      });
+
+      // Check every 30s if reminder should fire while app is open
+      setInterval(() => {
+        if (!state.reminder || !state.reminder.enabled) return;
+        const now = new Date();
+        const currentHM = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        const today = getDateKey(0);
+        if (currentHM === state.reminder.time && state.reminder.lastFiredDate !== today) {
+          state.reminder.lastFiredDate = today;
+          saveState();
+          fireLiveNotification();
+        }
+      }, 30000);
+
+      updateReminderUI();
+      updateFocusDisplay();
+          document.getElementById('focus-toggle-btn').textContent = '▶ ابدأ الجلسة';
+          document.querySelectorAll('.focus-preset-btn').forEach(b => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.getElementById('focus-toggle-btn').addEventListener('click', () => {
+        const btn = document.getElementById('focus-toggle-btn');
+        if (focusRunning) {
+          clearInterval(focusInterval);
+          focusInterval = null;
+          focusRunning = false;
+          btn.textContent = '▶ استئناف';
+        } else {
+          focusRunning = true;
+          btn.textContent = '⏸ إيقاف مؤقت';
+          if (focusInterval) clearInterval(focusInterval);
+          focusInterval = setInterval(() => {
+            if (focusRemainingSeconds > 0) {
+              focusRemainingSeconds--;
+              updateFocusDisplay();
+            } else {
+              clearInterval(focusInterval);
+              focusInterval = null;
+              focusRunning = false;
+              playChime();
+              state.focusStats.date = getDateKey(0);
+              state.focusStats.sessions = (state.focusStats.sessions || 0) + 1;
+              state.focusStats.minutes = (state.focusStats.minutes || 0) + focusDurationMinutes;
+              saveState();
+              renderFocusStats();
+              focusRemainingSeconds = focusDurationMinutes * 60;
+              updateFocusDisplay();
+              btn.textContent = '▶ ابدأ الجلسة';
+              showToast('انتهت جلسة التركيز بنجاح!');
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById('focus-reset-btn').addEventListener('click', () => {
+        if (focusInterval) { clearInterval(focusInterval); focusInterval = null; }
+        focusRunning = false;
+        focusRemainingSeconds = focusDurationMinutes * 60;
+        updateFocusDisplay();
+        document.getElementById('focus-toggle-btn').textContent = '▶ ابدأ الجلسة';
+      });
+
+      document.getElementById('export-data-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `khotwa-backup-${getDateKey(0)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('تم تحميل النسخة الاحتياطية');
+      });
+
+      document.getElementById('import-data-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (!imported || !Array.isArray(imported.habits) || !Array.isArray(imported.tasks)) {
+              showToast('ملف النسخة الاحتياطية غير صالح');
+              return;
+            }
+            const today = getDateKey(0);
+            if (!imported.focusStats || imported.focusStats.date !== today) imported.focusStats = { date: today, sessions: 0, minutes: 0 };
+            if (!imported.energyToday || imported.energyToday.date !== today) imported.energyToday = { date: today, level: 'high' };
+            if (!imported.reminder || typeof imported.reminder !== 'object') imported.reminder = { enabled: false, time: '20:00', lastFiredDate: '' };
+            state = imported;
+            saveState();
+            renderAll();
+            showToast('تمت استعادة البيانات بنجاح');
+          } catch (err) {
+            showToast('تعذر قراءة الملف');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('open-reset-modal-btn').addEventListener('click', () => resetModal.classList.remove('hidden'));
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => resetModal.classList.add('hidden'));
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+        state = createDefaultState();
+        saveState();
+        renderAll();
+        resetModal.classList.add('hidden');
+        showToast('تمت استعادة الأمثلة الترحيبية');
+      });
+
+      function drawShareCard() {
+        const canvas = document.getElementById('share-card-canvas');
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+        const today = getDateKey(0);
+
+        const totalHabits = state.habits.length;
+        const doneHabits = state.habits.filter(h => h.history && h.history[today]).length;
+        const todayTasks = getVisibleTodayTasks();
+        const totalTasks = todayTasks.length;
+        const doneTasks = todayTasks.filter(t => t.done).length;
+        let bestStreak = 0;
+        state.habits.forEach(h => { bestStreak = Math.max(bestStreak, calculateStreak(h)); });
+        const { totalMoney, totalMinutes } = computeTotalImpact();
+        const totalItems = totalHabits + totalTasks;
+        const pct = totalItems > 0 ? Math.round(((doneHabits + doneTasks) / totalItems) * 100) : 0;
+        const dateStr = new Date().toLocaleDateString('ar-SA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#064e3b');
+        grad.addColorStop(0.55, '#059669');
+        grad.addColorStop(1, '#312e81');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        ctx.beginPath(); ctx.arc(140, 140, 180, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(W - 100, H - 120, 220, 0, Math.PI * 2); ctx.fill();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 48px Tahoma, Arial, sans-serif';
+        ctx.fillText('خُطوة', W / 2, 110);
+
+        ctx.fillStyle = '#a7f3d0';
+        ctx.font = '600 26px Tahoma, Arial, sans-serif';
+        ctx.fillText(dateStr, W / 2, 160);
+
+        const cx = W / 2, cy = 370, r = 135;
+        ctx.lineWidth = 24;
+        ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * (pct / 100)));
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 76px Tahoma, Arial, sans-serif';
+        ctx.fillText(pct + '%', cx, cy + 20);
+        ctx.fillStyle = '#d1fae5';
+        ctx.font = '600 26px Tahoma, Arial, sans-serif';
+        ctx.fillText('إنجاز اليوم', cx, cy + 68);
+
+        const boxes = [
+          { label: 'أطول سلسلة', val: bestStreak + (bestStreak === 1 ? ' يوم' : ' أيام') },
+          { label: 'وفّرت إجمالاً', val: totalMoney + ' ريال' },
+          { label: 'وقت مستعاد', val: formatMinutesLabel(totalMinutes) }
+        ];
+        const boxW = 240, boxH = 140, gap = 30;
+        const startX = (W - (boxW * 3 + gap * 2)) / 2;
+        const boxY = 580;
+
+        boxes.forEach((b, idx) => {
+          const bx = startX + idx * (boxW + gap);
+          ctx.fillStyle = 'rgba(255,255,255,0.14)';
+          drawRoundedRect(ctx, bx, boxY, boxW, boxH, 24);
+          ctx.fill();
+
+          ctx.fillStyle = '#d1fae5';
+          ctx.font = '600 24px Tahoma, Arial, sans-serif';
+          ctx.fillText(b.label, bx + boxW / 2, boxY + 52);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 34px Tahoma, Arial, sans-serif';
+          ctx.fillText(b.val, bx + boxW / 2, boxY + 108);
+        });
+
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.font = '600 26px Tahoma, Arial, sans-serif';
+        ctx.fillText('عادات تتكيف مع طاقتك — تطبيق خُطوة', W / 2, 815);
+      }
+
+      const shareModal = document.getElementById('share-modal');
+      document.getElementById('open-share-modal-btn').addEventListener('click', () => {
+        drawShareCard();
+        shareModal.classList.remove('hidden');
+      });
+      document.getElementById('close-share-modal-btn').addEventListener('click', () => {
+        shareModal.classList.add('hidden');
+      });
+      document.getElementById('download-share-card-btn').addEventListener('click', () => {
+        const canvas = document.getElementById('share-card-canvas');
+        const link = document.createElement('a');
+        link.download = `khotwa-achievement-${getDateKey(0)}.png`;
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('تم تحميل بطاقة الإنجاز');
+      });
+      document.getElementById('native-share-card-btn').addEventListener('click', () => {
+        const canvas = document.getElementById('share-card-canvas');
+        const pct = document.getElementById('daily-progress-percent').textContent;
+        const { totalMoney, totalMinutes } = computeTotalImpact();
+        const text = `أنجزت ${pct} من يومي على تطبيق خُطوة، ووفّرت حتى الآن ${totalMoney} ريال واستعدت ${formatMinutesLabel(totalMinutes)}!`;
+        if (navigator.share && canvas.toBlob) {
+          canvas.toBlob((blob) => {
+            const file = new File([blob], `khotwa-${getDateKey(0)}.png`, { type: 'image/png' });
+            const fallbackShare = () => {
+              try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('تم نسخ نص الإنجاز! اضغط تحميل الصورة لمشاركتها');
+              } catch (e) {
+                showToast('اضغط على تحميل الصورة (PNG) للمشاركة');
+              }
+            };
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              navigator.share({ title: 'إنجازي في خُطوة', text, files: [file] }).catch(fallbackShare);
+            } else {
+              navigator.share({ title: 'إنجازي في خُطوة', text }).catch(fallbackShare);
+            }
+          }, 'image/png');
+        } else {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('تم نسخ نص الإنجاز، ويمكنك تحميل الصورة للمشاركة');
+          } catch (e) {
+            showToast('اضغط على تحميل الصورة لمشاركتها');
+          }
+        }
+      });
+
+      updateFocusDisplay();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
